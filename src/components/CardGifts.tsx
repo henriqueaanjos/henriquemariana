@@ -14,54 +14,52 @@ export function CardGifts({ href, imageSrc, imageAlt, description, active = true
     const isActive = active && href !== "";
     return (
         <LiquidGlassWrapper
-            className={` rounded-3xl w-full flex-1  hover:scale-105 transition-all duration-500 p-6
+            className={`aspect-video w-full rounded-3xl p-6 transition-all duration-500 hover:scale-105
                 ${!isActive ? "bg-black/30 pointer-events-none" : "bg-black/70  cursor-pointer"}    
             `}
         >
             {isActive ? (
                 <Link
                     href={href}
-                    className="flex flex-col w-full h-full items-center"
+                    className="flex h-full w-full flex-col items-center justify-center"
                     target="_blank"
                 >
-                    <div className="w-full h-32 flex items-center justify-center px-8">
+                    <div className="flex h-32 w-full items-center justify-center px-8">
                         <Image
                             src={imageSrc}
                             alt={imageAlt}
                             width={500}
                             height={200}
                             sizes="100vw"
-                            className="w-full h-auto max-h-full object-contain invert"
+                            className="h-auto max-h-full w-full object-contain"
                         />
                     </div>
 
-                    <p className="font-lora text-primary-light/70 font-light text-sm text-center px-4 pb-5">
+                    <p className="px-4 pb-2 text-center font-lora text-sm font-light text-primary-light/70">
                         {description}
                     </p>
                 </Link>
-            ) :
-
-                <div
-                    className="flex flex-col w-full h-full items-center"
-                >
-                    <h3 className="text-primary text-lg absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 font-lora uppercase z-50 opacity-100">Em breve</h3>
-                    <div className="w-full h-32 flex items-center justify-center px-8">
+            ) : (
+                <div className="relative flex h-full w-full flex-col items-center justify-center">
+                    <h3 className="absolute left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 font-lora text-lg uppercase text-primary opacity-100">
+                        Em breve
+                    </h3>
+                    <div className="flex h-32 w-full items-center justify-center px-8">
                         <Image
                             src={imageSrc}
                             alt={imageAlt}
                             width={500}
                             height={200}
                             sizes="100vw"
-                            className="w-full h-auto max-h-full object-contain invert opacity-30"
+                            className="h-auto max-h-full w-full object-contain opacity-30 invert"
                         />
                     </div>
 
-                    <p className="font-lora text-primary-light/70 font-light text-sm text-center px-4 pb-5 opacity-30">
+                    <p className="px-4 pb-2 text-center font-lora text-sm font-light text-primary-light/70 opacity-30">
                         {description}
                     </p>
                 </div>
-
-            }
+            )}
         </LiquidGlassWrapper>
     )
 }

@@ -1,10 +1,7 @@
 "use client";
 
 import {
-  ArrowLeftIcon,
   CreditCardIcon,
-  GiftIcon,
-  MoneyIcon,
   QrCodeIcon,
   SpinnerIcon,
   WarningCircleIcon,
@@ -20,9 +17,6 @@ const PIX_KEY = "marifeitosa99@gmail.com";
 
 const PIX_COPY_PASTE =
   "00020126450014BR.GOV.BCB.PIX0123marifeitosa99@gmail.com5204000053039865802BR5925MARIANA DE ARAUJO FEITOSA6009SAO PAULO622605224Up7iLbjO8K3sAHwKMDlHx63045612";
-
-
-type SelectedOption = "none" | "gift" | "money";
 
 function PixModal() {
   const [copiedKey, setCopiedKey] = useState(false);
@@ -157,8 +151,6 @@ function PixModal() {
 export function Gifts() {
   const [isPixOpen, setIsPixOpen] = useState(false);
   const [isCreditCardOpen, setIsCreditCardOpen] = useState(false);
-  const [selectedOption, setSelectedOption] =
-    useState<SelectedOption>("none");
   const [amount, setAmount] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -240,7 +232,7 @@ export function Gifts() {
   return (
     <section
       id="gifts"
-      className="relative flex min-h-svh w-full flex-col items-center overflow-x-hidden bg-[url('/AYM_8552.jpeg')] bg-[70%_center] bg-cover sm:bg-top bg-no-repeat px-4 pt-28 pb-10 sm:px-6 sm:pt-32 sm:pb-12 md:px-8 lg:h-screen lg:min-h-0 lg:px-8 lg:pt-36 lg:pb-14"
+      className="relative flex min-h-svh w-full flex-col items-center overflow-x-hidden bg-[url('/AYM_8552.jpeg')] bg-[70%_center] bg-cover bg-no-repeat px-4 pt-28 pb-10 sm:bg-top sm:px-6 sm:pt-32 sm:pb-12 md:px-8 lg:px-8 lg:pt-36 lg:pb-14"
     >
       <div className="absolute inset-0 z-0 bg-linear-to-t from-olive-900/90 to-olive-900/10 to-65%" />
 
@@ -256,160 +248,71 @@ export function Gifts() {
         </h5>
       </div>
 
-      <div className="relative z-10 mt-6 flex w-full grow flex-col items-stretch sm:mt-7 lg:items-start">
-        {/* MENU PRINCIPAL */}
-        {selectedOption === "none" && (
-          <div className="flex w-full flex-1 flex-col items-stretch justify-center gap-4 py-4 sm:gap-5 sm:p-4 lg:h-full lg:w-[40%] lg:grow lg:items-start lg:gap-6">
-            <LiquidGlassWrapper className="w-full flex-1 cursor-pointer flex items-center justify-center rounded-3xl bg-black/70 transition-all duration-500 hover:scale-105">
-              <div
-                className="flex min-h-40 w-full flex-col items-center justify-center gap-3 p-5 sm:min-h-44 sm:gap-4 lg:h-full lg:p-4"
-                onClick={() => setSelectedOption("gift")}
-              >
-                <GiftIcon
-                  size={32}
-                  className="shrink-0 text-primary-light"
-                />
-                <div className="border-b-2 border-primary px-2 pb-1">
-                  <h1 className="text-center font-cormorant text-base uppercase text-primary-light">
-                    Lista de Presentes
-                  </h1>
-                </div>
-                <p className="text-center font-lora text-sm font-light text-primary-light/70">
-                  Para o nosso novo lar, com carinho
-                </p>
+      <div className="relative z-10 mt-6 flex w-full flex-col items-stretch sm:mt-7">
+        <div className="grid w-full grid-cols-1 items-stretch gap-4 py-5 sm:grid-cols-2 sm:gap-5 sm:p-4 sm:pb-8 lg:grid-cols-3 lg:gap-6 lg:p-4 lg:pb-8">
+          <CardGifts
+            href="https://wa.me/message/TEOO4FZFVCRCH1"
+            imageSrc="/sotto.svg"
+            imageAlt="Sotto Design"
+            description="Cama e Colchões"
+          />
+          <CardGifts
+            href="https://wa.me/5567996971400"
+            imageSrc="/mmartan.svg"
+            imageAlt="Mmartan"
+            description="Conforto e aconchego para o nosso lar."
+          />
+          <CardGifts
+            href="https://lista.havan.com.br/Convidado/ItensListaPresente/974918"
+            imageSrc="/havan.svg"
+            imageAlt="Havan"
+            description="Utensílios para o nosso lar."
+          />
+
+          {/* PIX */}
+          <LiquidGlassWrapper className="aspect-video w-full cursor-pointer rounded-3xl bg-black/70 transition-all duration-500 hover:scale-105">
+            <button
+              type="button"
+              className="flex h-full w-full flex-col items-center justify-center gap-3 p-5 sm:gap-4 lg:p-4"
+              onClick={handleOpenPixModal}
+            >
+              <QrCodeIcon
+                size={32}
+                className="shrink-0 text-primary-light"
+              />
+              <div className="border-b-2 border-primary px-2 pb-1">
+                <h1 className="text-center font-cormorant text-base uppercase text-primary-light">
+                  Pix
+                </h1>
               </div>
-            </LiquidGlassWrapper>
+              <p className="text-center font-lora text-sm font-light text-primary-light/70">
+                Contribua via Pix para os nossos sonhos.
+              </p>
+            </button>
+          </LiquidGlassWrapper>
 
-            <LiquidGlassWrapper className="w-full flex-1 cursor-pointer flex items-center justify-center rounded-3xl bg-black/70 transition-all duration-500 hover:scale-105">
-              <div
-                className="flex min-h-40 w-full flex-col items-center justify-center gap-3 p-5 sm:min-h-44 sm:gap-4 lg:h-full lg:p-4"
-                onClick={() => setSelectedOption("money")}
-              >
-                <MoneyIcon
-                  size={32}
-                  className="shrink-0 text-primary-light"
-                />
-                <div className="border-b-2 border-primary px-2 pb-1">
-                  <h1 className="text-center font-cormorant text-base uppercase text-primary-light">
-                    Presentes em Dinheiro
-                  </h1>
-                </div>
-                <p className="text-center font-lora text-sm font-light text-primary-light/70">
-                  Para os sonhos que estamos construindo juntos.
-                </p>
+          {/* CARTÃO */}
+          <LiquidGlassWrapper className="aspect-video w-full cursor-pointer rounded-3xl bg-black/70 transition-all duration-500 hover:scale-105">
+            <button
+              type="button"
+              className="flex h-full w-full flex-col items-center justify-center gap-3 p-5 sm:gap-4 lg:p-4"
+              onClick={handleOpenCreditCardModal}
+            >
+              <CreditCardIcon
+                size={32}
+                className="shrink-0 text-primary-light"
+              />
+              <div className="border-b-2 border-primary px-2 pb-1">
+                <h1 className="text-center font-cormorant text-base uppercase text-primary-light">
+                  Cartão de Crédito
+                </h1>
               </div>
-            </LiquidGlassWrapper>
-          </div>
-        )}
-
-        {/* LISTA DE PRESENTES */}
-        {selectedOption === "gift" && (
-          <>
-            <LiquidGlassWrapper className="relative self-start rounded-lg bg-primary-light/40 lg:ml-6">
-              <button
-                type="button"
-                className="z-10 flex w-full cursor-pointer flex-row items-center justify-center gap-2 px-3 py-2"
-                onClick={() => setSelectedOption("none")}
-              >
-                <ArrowLeftIcon
-                  size={20}
-                  className="text-primary-dark"
-                />
-                <p className="font-lora text-sm uppercase text-primary-dark">
-                  Voltar
-                </p>
-              </button>
-            </LiquidGlassWrapper>
-
-            <div className="grid w-full flex-1 grid-cols-1 items-stretch justify-center gap-4 py-5 sm:grid-cols-2 sm:gap-5 sm:p-4 sm:pb-8 lg:flex lg:h-full lg:flex-row lg:items-center lg:gap-6 lg:p-4 lg:pb-8">
-              <CardGifts
-                href="https://www.finalfeliz.de/henriqueemari"
-                imageSrc="/magalu.webp"
-                imageAlt="Magalu"
-                description="Eletrodomésticos e itens para o nosso lar."
-              />
-              <CardGifts
-                href="https://wa.me/message/TEOO4FZFVCRCH1"
-                imageSrc="/sotto_logo.png"
-                imageAlt="Sotto Design"
-                description="Móveis e detalhes para o nosso cantinho."
-              />
-              {/* <CardGifts
-                href=""
-                imageSrc="/Havan_logo.svg"
-                imageAlt="Havan"
-                description="Utensílios e detalhes para a nossa casa."
-              /> */}
-              <CardGifts
-                href=""
-                imageSrc="/mmartan-seeklogo.svg"
-                imageAlt="Mmartan"
-                description="Conforto e aconchego para o nosso lar."
-              />
-            </div>
-          </>
-        )}
-
-        {/* PRESENTES EM DINHEIRO */}
-        {selectedOption === "money" && (
-          <>
-            <LiquidGlassWrapper className="relative self-start rounded-lg bg-primary-light/40 lg:ml-6">
-              <button
-                type="button"
-                className="z-10 flex w-full cursor-pointer flex-row items-center justify-center gap-2 px-3 py-2"
-                onClick={() => setSelectedOption("none")}
-              >
-                <ArrowLeftIcon
-                  size={20}
-                  className="text-primary-dark"
-                />
-                <p className="font-lora text-sm uppercase text-primary-dark">
-                  Voltar
-                </p>
-              </button>
-            </LiquidGlassWrapper>
-
-            <div className="flex w-full flex-1 flex-col items-stretch justify-center gap-4 py-5 sm:flex-row sm:items-stretch sm:gap-5 sm:p-4 sm:pb-8 lg:h-full lg:flex-row lg:items-center lg:gap-6 lg:p-4 lg:pb-8">
-              {/* PIX */}
-              <LiquidGlassWrapper className="min-h-36 w-full flex-1 flex items-center justify-center cursor-pointer rounded-3xl bg-black/70 transition-all duration-500 hover:scale-105 sm:min-h-48 lg:h-1/2">
-                <button
-                  type="button"
-                  className="flex h-full min-h-36 w-full flex-col items-center justify-center gap-3 p-5 sm:min-h-48 sm:gap-4 lg:p-4"
-                  onClick={handleOpenPixModal}
-                >
-                  <QrCodeIcon
-                    size={32}
-                    className="text-primary-light"
-                  />
-                  <div className="border-b-2 border-primary px-2 pb-1">
-                    <h1 className="font-cormorant text-base uppercase text-primary-light">
-                      Pix
-                    </h1>
-                  </div>
-                </button>
-              </LiquidGlassWrapper>
-
-              {/* CARTÃO */}
-              <LiquidGlassWrapper className="min-h-36 w-full flex-1 flex items-center justify-center cursor-pointer rounded-3xl bg-black/70 transition-all duration-500 hover:scale-105 sm:min-h-48 lg:h-1/2">
-                <button
-                  type="button"
-                  className="flex h-full min-h-36 w-full flex-col items-center justify-center gap-3 p-5 sm:min-h-48 sm:gap-4 lg:p-4"
-                  onClick={handleOpenCreditCardModal}
-                >
-                  <CreditCardIcon
-                    size={32}
-                    className="text-primary-light"
-                  />
-                  <div className="border-b-2 border-primary px-2 pb-1">
-                    <h1 className="text-center font-cormorant text-base uppercase text-primary-light">
-                      Cartão de Crédito
-                    </h1>
-                  </div>
-                </button>
-              </LiquidGlassWrapper>
-            </div>
-          </>
-        )}
+              <p className="text-center font-lora text-sm font-light text-primary-light/70">
+                Presenteie com cartão de crédito.
+              </p>
+            </button>
+          </LiquidGlassWrapper>
+        </div>
       </div>
 
       {/* MODAL PIX */}
