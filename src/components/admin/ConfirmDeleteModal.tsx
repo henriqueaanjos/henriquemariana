@@ -1,5 +1,6 @@
 "use client";
 
+import { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Trash,
@@ -12,6 +13,8 @@ interface ConfirmDeleteModalProps {
   title: string;
   description: string;
   confirmLabel?: string;
+  confirmIcon?: ReactNode;
+  loadingLabel?: string;
   isLoading?: boolean;
   onClose: () => void;
   onConfirm: () => void;
@@ -22,6 +25,8 @@ export function ConfirmDeleteModal({
   title,
   description,
   confirmLabel = "Excluir",
+  confirmIcon,
+  loadingLabel = "Excluindo...",
   isLoading = false,
   onClose,
   onConfirm,
@@ -101,10 +106,10 @@ export function ConfirmDeleteModal({
                   disabled={isLoading}
                   className="flex h-10 items-center gap-2 rounded-xl bg-[#8D4B42] px-4 text-[13px] font-medium text-white transition hover:bg-[#793E36] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Trash size={15} />
+                  {confirmIcon ?? <Trash size={15} />}
 
                   {isLoading
-                    ? "Excluindo..."
+                    ? loadingLabel
                     : confirmLabel}
                 </button>
               </div>

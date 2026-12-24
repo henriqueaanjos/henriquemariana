@@ -1,0 +1,41 @@
+[
+  {
+    "id": "table.GiftItem",
+    "label": "Create table \"GiftItem\"",
+    "summary": "Creates table \"GiftItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "GiftItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"GiftItem\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GiftItem\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"GiftItem\"",
+        "sql": "CREATE TABLE \"public\".\"GiftItem\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" character(36) NOT NULL,\n  \"name\" text NOT NULL,\n  \"reservedAt\" timestamptz,\n  \"reservedBy\" text,\n  \"suggestedModel\" text NOT NULL,\n  \"updatedAt\" timestamptz NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"GiftItem\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GiftItem\""
+        ]
+      }
+    ]
+  }
+]

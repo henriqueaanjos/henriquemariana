@@ -9,6 +9,7 @@ import {
   Camera,
   ChartBar,
   EnvelopeSimple,
+  Gift,
   MusicNotes,
   UsersThree,
   X,
@@ -35,6 +36,11 @@ const navigation = [
     label: "Fotos",
     href: "/admin/photos",
     icon: Camera,
+  },
+  {
+    label: "Lista de Presentes",
+    href: "/admin/gifts",
+    icon: Gift,
   },
   {
     label: "Playlist",

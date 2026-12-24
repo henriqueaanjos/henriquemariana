@@ -107,6 +107,21 @@ export const contract = defineContract({}, ({ field, model, rel }) => {
         },
     });
 
+    const GiftItem = model("GiftItem", {
+        fields: {
+            id: field.id.uuidv7String(),
+
+            name: field.text(),
+            suggestedModel: field.text(),
+
+            reservedBy: field.text().optional(),
+            reservedAt: field.temporal.timestamptzString().optional(),
+
+            createdAt: field.temporal.createdAtString(),
+            updatedAt: field.temporal.updatedAtString(),
+        },
+    });
+
     return {
         enums: {
             RSVPStatus,
@@ -119,6 +134,8 @@ export const contract = defineContract({}, ({ field, model, rel }) => {
             Message: Message.relations({}),
 
             Songs: Songs.relations({}),
+
+            GiftItem: GiftItem.relations({}),
 
             Family: Family.relations({
                 members: rel.hasMany(FamilyMember, {
