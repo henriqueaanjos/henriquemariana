@@ -1,0 +1,164 @@
+[
+  {
+    "id": "table.SeatingSettings",
+    "label": "Create table \"SeatingSettings\"",
+    "summary": "Creates table \"SeatingSettings\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "SeatingSettings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"SeatingSettings\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"SeatingSettings\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"SeatingSettings\"",
+        "sql": "CREATE TABLE \"public\".\"SeatingSettings\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" character(36) NOT NULL,\n  \"maxGuestsPerTable\" int4 DEFAULT 10 NOT NULL,\n  \"updatedAt\" timestamptz NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"SeatingSettings\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"SeatingSettings\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.SeatingTable",
+    "label": "Create table \"SeatingTable\"",
+    "summary": "Creates table \"SeatingTable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "SeatingTable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"SeatingTable\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"SeatingTable\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"SeatingTable\"",
+        "sql": "CREATE TABLE \"public\".\"SeatingTable\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" character(36) NOT NULL,\n  \"number\" int4 NOT NULL,\n  \"positionX\" float8 DEFAULT 50 NOT NULL,\n  \"positionY\" float8 DEFAULT 50 NOT NULL,\n  \"updatedAt\" timestamptz NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"SeatingTable\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"SeatingTable\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.FamilyMember.NumMesa",
+    "label": "Add column \"NumMesa\" to \"FamilyMember\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "NumMesa",
+        "table": "FamilyMember"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"NumMesa\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "FamilyMember",
+          "NumMesa"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"NumMesa\"",
+        "sql": "ALTER TABLE \"public\".\"FamilyMember\" ADD COLUMN \"NumMesa\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"NumMesa\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "FamilyMember",
+          "NumMesa"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.SeatingTable.SeatingTable_number_key",
+    "label": "Add unique constraint on \"SeatingTable\" (number)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "SeatingTable_number_key",
+        "table": "SeatingTable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"SeatingTable_number_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "SeatingTable_number_key",
+          "public",
+          "\"public\".\"SeatingTable\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"SeatingTable_number_key\"",
+        "sql": "ALTER TABLE \"public\".\"SeatingTable\" ADD CONSTRAINT \"SeatingTable_number_key\" UNIQUE (\"number\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"SeatingTable_number_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "SeatingTable_number_key",
+          "public",
+          "\"public\".\"SeatingTable\""
+        ]
+      }
+    ]
+  }
+]

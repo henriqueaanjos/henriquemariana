@@ -33,9 +33,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'eef79c77aef5e71756add88aedeb80a0695099d2578bb185b0cc83512ab73a7f'>;
+  StorageHashBase<'ecf46f8950068088d8188890ad60d041492f45619a7883a9b0753012ae264db9'>;
 export type ExecutionHash =
-  ExecutionHashBase<'68bf52fd323cdc876f954b2b15bbe7075297dfcf3bf76f9eff3658e290185bbb'>;
+  ExecutionHashBase<'7bce4708b72a6642018a59e435a46195400f63b78b875cf29ba51403919492a7'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -256,6 +256,7 @@ export type FieldOutputTypes = {
       readonly status: 'PENDING' | 'CONFIRMED' | 'DECLINED';
       readonly ageGroup: 'ADULT' | 'CHILD_4_7' | 'CHILD_UNDER_4';
       readonly checkedInAt: CodecTypes['pg/timestamptz-string@1']['output'] | null;
+      readonly NumMesa: CodecTypes['pg/int4@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
     };
@@ -281,6 +282,20 @@ export type FieldOutputTypes = {
       readonly name: CodecTypes['pg/text@1']['output'];
       readonly url: CodecTypes['pg/text@1']['output'];
       readonly storageKey: CodecTypes['pg/text@1']['output'] | null;
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    };
+    readonly SeatingSettings: {
+      readonly id: Char<36>;
+      readonly maxGuestsPerTable: CodecTypes['pg/int4@1']['output'];
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    };
+    readonly SeatingTable: {
+      readonly id: Char<36>;
+      readonly number: CodecTypes['pg/int4@1']['output'];
+      readonly positionX: CodecTypes['pg/float8@1']['output'];
+      readonly positionY: CodecTypes['pg/float8@1']['output'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
     };
@@ -316,6 +331,7 @@ export type FieldInputTypes = {
       readonly status: 'PENDING' | 'CONFIRMED' | 'DECLINED';
       readonly ageGroup: 'ADULT' | 'CHILD_4_7' | 'CHILD_UNDER_4';
       readonly checkedInAt: CodecTypes['pg/timestamptz-string@1']['input'] | null;
+      readonly NumMesa: CodecTypes['pg/int4@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
     };
@@ -341,6 +357,20 @@ export type FieldInputTypes = {
       readonly name: CodecTypes['pg/text@1']['input'];
       readonly url: CodecTypes['pg/text@1']['input'];
       readonly storageKey: CodecTypes['pg/text@1']['input'] | null;
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+    };
+    readonly SeatingSettings: {
+      readonly id: CodecTypes['sql/char@1']['input'];
+      readonly maxGuestsPerTable: CodecTypes['pg/int4@1']['input'];
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+    };
+    readonly SeatingTable: {
+      readonly id: CodecTypes['sql/char@1']['input'];
+      readonly number: CodecTypes['pg/int4@1']['input'];
+      readonly positionX: CodecTypes['pg/float8@1']['input'];
+      readonly positionY: CodecTypes['pg/float8@1']['input'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
     };
@@ -375,6 +405,7 @@ export type StorageColumnTypes = {
       readonly familyId: Char<36>;
       readonly id: Char<36>;
       readonly name: CodecTypes['pg/text@1']['output'];
+      readonly NumMesa: CodecTypes['pg/int4@1']['output'] | null;
       readonly phone: CodecTypes['pg/text@1']['output'] | null;
       readonly status: 'PENDING' | 'CONFIRMED' | 'DECLINED';
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -403,6 +434,20 @@ export type StorageColumnTypes = {
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly url: CodecTypes['pg/text@1']['output'];
       readonly userName: CodecTypes['pg/text@1']['output'];
+    };
+    readonly SeatingSettings: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly id: Char<36>;
+      readonly maxGuestsPerTable: CodecTypes['pg/int4@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    };
+    readonly SeatingTable: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly id: Char<36>;
+      readonly number: CodecTypes['pg/int4@1']['output'];
+      readonly positionX: CodecTypes['pg/float8@1']['output'];
+      readonly positionY: CodecTypes['pg/float8@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
     };
     readonly Songs: {
       readonly album: CodecTypes['pg/text@1']['output'] | null;
@@ -435,6 +480,7 @@ export type StorageColumnInputTypes = {
       readonly familyId: CodecTypes['sql/char@1']['input'];
       readonly id: CodecTypes['sql/char@1']['input'];
       readonly name: CodecTypes['pg/text@1']['input'];
+      readonly NumMesa: CodecTypes['pg/int4@1']['input'] | null;
       readonly phone: CodecTypes['pg/text@1']['input'] | null;
       readonly status: 'PENDING' | 'CONFIRMED' | 'DECLINED';
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
@@ -463,6 +509,20 @@ export type StorageColumnInputTypes = {
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
       readonly url: CodecTypes['pg/text@1']['input'];
       readonly userName: CodecTypes['pg/text@1']['input'];
+    };
+    readonly SeatingSettings: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly id: CodecTypes['sql/char@1']['input'];
+      readonly maxGuestsPerTable: CodecTypes['pg/int4@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+    };
+    readonly SeatingTable: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly id: CodecTypes['sql/char@1']['input'];
+      readonly number: CodecTypes['pg/int4@1']['input'];
+      readonly positionX: CodecTypes['pg/float8@1']['input'];
+      readonly positionY: CodecTypes['pg/float8@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
     };
     readonly Songs: {
       readonly album: CodecTypes['pg/text@1']['input'] | null;
@@ -577,6 +637,11 @@ type ContractBase = Omit<
                 readonly checkedInAt: {
                   readonly nativeType: 'timestamptz';
                   readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: true;
+                };
+                readonly NumMesa: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
                   readonly nullable: true;
                 };
                 readonly createdAt: {
@@ -742,6 +807,88 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly SeatingSettings: {
+              columns: {
+                readonly id: {
+                  readonly nativeType: 'character';
+                  readonly codecId: 'sql/char@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 36 };
+                };
+                readonly maxGuestsPerTable: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 10>;
+                  };
+                };
+                readonly createdAt: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                };
+                readonly updatedAt: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly SeatingTable: {
+              columns: {
+                readonly id: {
+                  readonly nativeType: 'character';
+                  readonly codecId: 'sql/char@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 36 };
+                };
+                readonly number: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                };
+                readonly positionX: {
+                  readonly nativeType: 'float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/float8@1', 50>;
+                  };
+                };
+                readonly positionY: {
+                  readonly nativeType: 'float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/float8@1', 50>;
+                  };
+                };
+                readonly createdAt: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                };
+                readonly updatedAt: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['number'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly Songs: {
               columns: {
                 readonly id: {
@@ -836,6 +983,14 @@ type ContractBase = Omit<
     readonly Message: { readonly namespace: 'public' & NamespaceId; readonly model: 'Message' };
     readonly Songs: { readonly namespace: 'public' & NamespaceId; readonly model: 'Songs' };
     readonly GiftItem: { readonly namespace: 'public' & NamespaceId; readonly model: 'GiftItem' };
+    readonly SeatingTable: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'SeatingTable';
+    };
+    readonly SeatingSettings: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'SeatingSettings';
+    };
     readonly Family: { readonly namespace: 'public' & NamespaceId; readonly model: 'Family' };
     readonly FamilyMember: {
       readonly namespace: 'public' & NamespaceId;
@@ -945,6 +1100,10 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-string@1';
                 };
               };
+              readonly NumMesa: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -984,6 +1143,7 @@ type ContractBase = Omit<
                 readonly status: { readonly column: 'status' };
                 readonly ageGroup: { readonly column: 'ageGroup' };
                 readonly checkedInAt: { readonly column: 'checkedInAt' };
+                readonly NumMesa: { readonly column: 'NumMesa' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };
@@ -1145,6 +1305,98 @@ type ContractBase = Omit<
                 readonly name: { readonly column: 'name' };
                 readonly url: { readonly column: 'url' };
                 readonly storageKey: { readonly column: 'storageKey' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly SeatingSettings: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/char@1';
+                  readonly typeParams: { readonly length: 36 };
+                };
+              };
+              readonly maxGuestsPerTable: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'SeatingSettings';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly maxGuestsPerTable: { readonly column: 'maxGuestsPerTable' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly SeatingTable: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/char@1';
+                  readonly typeParams: { readonly length: 36 };
+                };
+              };
+              readonly number: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly positionX: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly positionY: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'SeatingTable';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly number: { readonly column: 'number' };
+                readonly positionX: { readonly column: 'positionX' };
+                readonly positionY: { readonly column: 'positionY' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };
@@ -1351,6 +1603,40 @@ type ContractBase = Omit<
           readonly ref: {
             readonly namespace: 'public';
             readonly table: 'Photo';
+            readonly column: 'updatedAt';
+          };
+          readonly onCreate: { readonly kind: 'generator'; readonly id: 'timestampNow' };
+          readonly onUpdate: { readonly kind: 'generator'; readonly id: 'timestampNow' };
+        },
+        {
+          readonly ref: {
+            readonly namespace: 'public';
+            readonly table: 'SeatingSettings';
+            readonly column: 'id';
+          };
+          readonly onCreate: { readonly kind: 'generator'; readonly id: 'uuidv7' };
+        },
+        {
+          readonly ref: {
+            readonly namespace: 'public';
+            readonly table: 'SeatingSettings';
+            readonly column: 'updatedAt';
+          };
+          readonly onCreate: { readonly kind: 'generator'; readonly id: 'timestampNow' };
+          readonly onUpdate: { readonly kind: 'generator'; readonly id: 'timestampNow' };
+        },
+        {
+          readonly ref: {
+            readonly namespace: 'public';
+            readonly table: 'SeatingTable';
+            readonly column: 'id';
+          };
+          readonly onCreate: { readonly kind: 'generator'; readonly id: 'uuidv7' };
+        },
+        {
+          readonly ref: {
+            readonly namespace: 'public';
+            readonly table: 'SeatingTable';
             readonly column: 'updatedAt';
           };
           readonly onCreate: { readonly kind: 'generator'; readonly id: 'timestampNow' };

@@ -101,6 +101,7 @@ export const contract = defineContract({}, ({ field, model, rel }) => {
                 AgeGroup.members.ADULT,
             ),
             checkedInAt: field.temporal.timestamptzString().optional(),
+            NumMesa: field.int().optional(),
 
             createdAt: field.temporal.createdAtString(),
             updatedAt: field.temporal.updatedAtString(),
@@ -122,6 +123,30 @@ export const contract = defineContract({}, ({ field, model, rel }) => {
         },
     });
 
+    const SeatingTable = model("SeatingTable", {
+        fields: {
+            id: field.id.uuidv7String(),
+
+            number: field.int().unique(),
+            positionX: field.float().default(50),
+            positionY: field.float().default(50),
+
+            createdAt: field.temporal.createdAtString(),
+            updatedAt: field.temporal.updatedAtString(),
+        },
+    });
+
+    const SeatingSettings = model("SeatingSettings", {
+        fields: {
+            id: field.id.uuidv7String(),
+
+            maxGuestsPerTable: field.int().default(10),
+
+            createdAt: field.temporal.createdAtString(),
+            updatedAt: field.temporal.updatedAtString(),
+        },
+    });
+
     return {
         enums: {
             RSVPStatus,
@@ -136,6 +161,10 @@ export const contract = defineContract({}, ({ field, model, rel }) => {
             Songs: Songs.relations({}),
 
             GiftItem: GiftItem.relations({}),
+
+            SeatingTable: SeatingTable.relations({}),
+
+            SeatingSettings: SeatingSettings.relations({}),
 
             Family: Family.relations({
                 members: rel.hasMany(FamilyMember, {

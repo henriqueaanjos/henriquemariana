@@ -10,6 +10,7 @@ import {
   ChartBar,
   EnvelopeSimple,
   Gift,
+  MapTrifold,
   MusicNotes,
   UsersThree,
   X,
@@ -31,6 +32,11 @@ const navigation = [
     label: "Convidados",
     href: "/admin/rsvp",
     icon: UsersThree,
+  },
+  {
+    label: "Mapa de Mesas",
+    href: "/admin/seating",
+    icon: MapTrifold,
   },
   {
     label: "Fotos",
