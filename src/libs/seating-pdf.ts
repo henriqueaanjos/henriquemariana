@@ -4,6 +4,10 @@ import type {
   AdminSeatingData,
   AdminSeatingGuest,
 } from "@/src/services/admin-seating";
+import {
+  getSeatingWorldBounds,
+  toSeatingWorldPoint,
+} from "@/src/components/admin/seating-coordinates";
 
 const COLORS = {
   page: [247, 244, 239] as const,
@@ -127,6 +131,7 @@ export function exportSeatingMapPdf(data: AdminSeatingData) {
   const sortedTables = [...data.tables].sort(
     (a, b) => a.number - b.number,
   );
+  const worldBounds = getSeatingWorldBounds(data.tables);
 
   for (const table of sortedTables) {
     const guests = getTableGuests(data, table.number);
@@ -153,14 +158,22 @@ export function exportSeatingMapPdf(data: AdminSeatingData) {
 
     const boxHeight = 16 + namesHeight;
 
+    const worldPoint = toSeatingWorldPoint(
+      table.positionX,
+      table.positionY,
+    );
     const centerX =
       frameLeft +
       innerPadding +
-      (table.positionX / 100) * usableWidth;
+      ((worldPoint.x - worldBounds.originX) /
+        worldBounds.width) *
+        usableWidth;
     const centerY =
       frameTop +
       innerPadding +
-      (table.positionY / 100) * usableHeight;
+      ((worldPoint.y - worldBounds.originY) /
+        worldBounds.height) *
+        usableHeight;
 
     const boxX = Math.max(
       frameLeft + 2,

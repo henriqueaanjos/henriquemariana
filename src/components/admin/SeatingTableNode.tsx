@@ -13,12 +13,20 @@ import type {
   AdminSeatingGuest,
   AdminSeatingTable,
 } from "@/src/services/admin-seating";
+import {
+  toSeatingPosition,
+  toSeatingWorldPoint,
+} from "./seating-coordinates";
 
 interface SeatingTableNodeProps {
   table: AdminSeatingTable;
   guests: AdminSeatingGuest[];
   maxGuests: number;
   selectedGuestId: string | null;
+  originX: number;
+  originY: number;
+  zoom: number;
+  onMoveStart: () => void;
   onAssignGuest: (
     guestId: string,
     tableNumber: number,
@@ -33,52 +41,52 @@ interface SeatingTableNodeProps {
   onDeleteTable: (table: AdminSeatingTable) => void;
 }
 
-const MIN_X = 12;
-const MAX_X = 88;
-const MIN_Y = 15;
-const MAX_Y = 85;
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, value));
-}
-
 export function SeatingTableNode({
   table,
   guests,
   maxGuests,
   selectedGuestId,
+  originX,
+  originY,
+  zoom,
+  onMoveStart,
   onAssignGuest,
   onUnassignGuest,
   onMoveTable,
   onEditTable,
   onDeleteTable,
 }: SeatingTableNodeProps) {
-  const [dragPosition, setDragPosition] = useState<{
-    x: number;
-    y: number;
-  } | null>(null);
+  const [dragWorldPosition, setDragWorldPosition] =
+    useState<{
+      x: number;
+      y: number;
+    } | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
 
   const dragRef = useRef<{
     pointerId: number;
     startClientX: number;
     startClientY: number;
-    startX: number;
-    startY: number;
-    lastX: number;
-    lastY: number;
+    startWorldX: number;
+    startWorldY: number;
+    lastWorldX: number;
+    lastWorldY: number;
     moved: boolean;
-    canvas: HTMLElement;
+    zoom: number;
   } | null>(null);
   const didDragRef = useRef(false);
 
-  const positionX = dragPosition?.x ?? table.positionX;
-  const positionY = dragPosition?.y ?? table.positionY;
+  const tableWorldPoint = dragWorldPosition ?? toSeatingWorldPoint(
+    table.positionX,
+    table.positionY,
+  );
+  const positionX = tableWorldPoint.x - originX;
+  const positionY = tableWorldPoint.y - originY;
 
   const occupancy = guests.length;
   const isOverCapacity = occupancy > maxGuests;
   const isFull = occupancy >= maxGuests;
-  const isDragging = dragPosition !== null;
+  const isDragging = dragWorldPosition !== null;
 
   const occupancyPercent = Math.min(
     100,
@@ -98,11 +106,10 @@ export function SeatingTableNode({
       return;
     }
 
-    const canvas = event.currentTarget.closest(
-      "[data-seating-canvas]",
-    ) as HTMLElement | null;
-
-    if (!canvas) return;
+    const startWorldPoint = toSeatingWorldPoint(
+      table.positionX,
+      table.positionY,
+    );
 
     didDragRef.current = false;
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -110,13 +117,14 @@ export function SeatingTableNode({
       pointerId: event.pointerId,
       startClientX: event.clientX,
       startClientY: event.clientY,
-      startX: positionX,
-      startY: positionY,
-      lastX: positionX,
-      lastY: positionY,
+      startWorldX: startWorldPoint.x,
+      startWorldY: startWorldPoint.y,
+      lastWorldX: startWorldPoint.x,
+      lastWorldY: startWorldPoint.y,
       moved: false,
-      canvas,
+      zoom,
     };
+    onMoveStart();
     event.preventDefault();
   }
 
@@ -138,21 +146,17 @@ export function SeatingTableNode({
 
     drag.moved = true;
 
-    const rect = drag.canvas.getBoundingClientRect();
-    const nextX = clamp(
-      drag.startX + (dx / rect.width) * 100,
-      MIN_X,
-      MAX_X,
-    );
-    const nextY = clamp(
-      drag.startY + (dy / rect.height) * 100,
-      MIN_Y,
-      MAX_Y,
-    );
+    const nextWorldX =
+      drag.startWorldX + dx / drag.zoom;
+    const nextWorldY =
+      drag.startWorldY + dy / drag.zoom;
 
-    drag.lastX = nextX;
-    drag.lastY = nextY;
-    setDragPosition({ x: nextX, y: nextY });
+    drag.lastWorldX = nextWorldX;
+    drag.lastWorldY = nextWorldY;
+    setDragWorldPosition({
+      x: nextWorldX,
+      y: nextWorldY,
+    });
   }
 
   function finishDrag(
@@ -176,13 +180,21 @@ export function SeatingTableNode({
 
     if (drag.moved) {
       didDragRef.current = true;
-      onMoveTable(table.id, drag.lastX, drag.lastY);
+      const position = toSeatingPosition(
+        drag.lastWorldX,
+        drag.lastWorldY,
+      );
+      onMoveTable(
+        table.id,
+        position.positionX,
+        position.positionY,
+      );
       window.setTimeout(() => {
         didDragRef.current = false;
       }, 0);
     }
 
-    setDragPosition(null);
+    setDragWorldPosition(null);
   }
 
   function handleCardClick() {
@@ -214,9 +226,10 @@ export function SeatingTableNode({
 
   return (
     <div
+      data-seating-node
       style={{
-        left: `${positionX}%`,
-        top: `${positionY}%`,
+        left: `${positionX}px`,
+        top: `${positionY}px`,
       }}
       className={[
         "absolute z-10 w-[178px] -translate-x-1/2 -translate-y-1/2",
@@ -367,7 +380,10 @@ export function SeatingTableNode({
           />
         </div>
 
-        <div className="mt-2.5 max-h-[104px] space-y-1 overflow-y-auto pr-0.5">
+        <div
+          data-seating-scroll
+          className="seating-guest-scroll mt-2.5 max-h-[104px] touch-pan-y space-y-1 overflow-y-auto overscroll-contain pr-1.5"
+        >
           <AnimatePresence initial={false}>
             {guests.length === 0 ? (
               <div className="rounded-xl border border-dashed border-[#2c2925]/10 px-2 py-2.5 text-center text-[9px] leading-3.5 text-[#2c2925]/35">

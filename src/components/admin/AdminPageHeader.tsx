@@ -15,6 +15,7 @@ interface AdminPageHeaderProps {
     onClick?: () => void;
   };
   children?: ReactNode;
+  compact?: boolean;
 }
 
 export function AdminPageHeader({
@@ -23,6 +24,7 @@ export function AdminPageHeader({
   description,
   action,
   children,
+  compact = false,
 }: AdminPageHeaderProps) {
   const actionClassName =
     "group flex h-10 items-center gap-2 rounded-full bg-[#2c2925] px-4 text-[12px] font-medium text-white";
@@ -39,7 +41,12 @@ export function AdminPageHeader({
   );
 
   return (
-    <div className="mb-8 flex flex-col gap-5 border-b border-[#2c2925]/7 pb-7 sm:flex-row sm:items-end sm:justify-between">
+    <div
+      className={[
+        "flex flex-col gap-5 border-b border-[#2c2925]/7 sm:flex-row sm:items-end sm:justify-between",
+        compact ? "mb-1 shrink-0 pb-5" : "mb-8 pb-7",
+      ].join(" ")}
+    >
       <div>
         {eyebrow && (
           <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#6e4c12]">

@@ -9,10 +9,6 @@ type RouteContext = {
   }>;
 };
 
-function clamp(value: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, value));
-}
-
 export async function PATCH(
   request: Request,
   context: RouteContext,
@@ -96,7 +92,7 @@ export async function PATCH(
         );
       }
 
-      data.positionX = clamp(body.positionX, 8, 92);
+      data.positionX = body.positionX;
     }
 
     if (body.positionY !== undefined) {
@@ -110,7 +106,7 @@ export async function PATCH(
         );
       }
 
-      data.positionY = clamp(body.positionY, 8, 92);
+      data.positionY = body.positionY;
     }
 
     if (Object.keys(data).length === 0) {

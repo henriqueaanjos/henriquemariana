@@ -58,3 +58,26 @@ body {
   font-weight: normal;
   src: local('Bickham Script Pro Bold'), url('/fonts/Bickham Script Pro Bold.woff') format('woff');
 }
+
+.seating-guest-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(110, 76, 18, 0.45) rgba(44, 41, 37, 0.06);
+}
+
+.seating-guest-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.seating-guest-scroll::-webkit-scrollbar-track {
+  background: rgba(44, 41, 37, 0.06);
+  border-radius: 999px;
+}
+
+.seating-guest-scroll::-webkit-scrollbar-thumb {
+  background: rgba(110, 76, 18, 0.45);
+  border-radius: 999px;
+}
+
+.seating-guest-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 76, 18, 0.65);
+}

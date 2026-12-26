@@ -96,13 +96,9 @@ export async function POST(request: Request) {
     const rawPositionY = parseNumber(body.positionY);
 
     const positionX =
-      rawPositionX === null
-        ? autoPosition.x
-        : clamp(rawPositionX, 8, 92);
+      rawPositionX === null ? autoPosition.x : rawPositionX;
     const positionY =
-      rawPositionY === null
-        ? autoPosition.y
-        : clamp(rawPositionY, 8, 92);
+      rawPositionY === null ? autoPosition.y : rawPositionY;
 
     const table = await db.orm.public.SeatingTable.create({
       number,

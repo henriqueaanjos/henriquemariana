@@ -3,6 +3,7 @@
 import {
   Armchair,
   MagnifyingGlass,
+  SidebarSimple,
   UsersThree,
   X,
 } from "@phosphor-icons/react";
@@ -17,6 +18,7 @@ interface SeatingGuestPanelProps {
   selectedGuestId: string | null;
   onSelectGuest: (guestId: string) => void;
   onUnassignGuest: (guestId: string) => void;
+  onCollapse?: () => void;
 }
 
 export function SeatingGuestPanel({
@@ -24,6 +26,7 @@ export function SeatingGuestPanel({
   selectedGuestId,
   onSelectGuest,
   onUnassignGuest,
+  onCollapse,
 }: SeatingGuestPanelProps) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<GuestFilter>("all");
@@ -77,7 +80,7 @@ export function SeatingGuestPanel({
   ];
 
   return (
-    <section className="flex flex-col overflow-hidden rounded-[28px] border border-[#2c2925]/7 bg-white/60">
+    <section className="flex h-full max-h-full min-h-0 flex-col overflow-hidden rounded-[28px] border border-[#2c2925]/7 bg-[#fffdf9]">
       <div className="border-b border-[#2c2925]/6 px-5 py-4">
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -90,9 +93,21 @@ export function SeatingGuestPanel({
             </h2>
           </div>
 
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6e4c12]/8 text-[#6e4c12]">
-            <UsersThree size={19} weight="duotone" />
-          </span>
+          {onCollapse ? (
+            <button
+              type="button"
+              onClick={onCollapse}
+              title="Retrair painel de convidados"
+              aria-label="Retrair painel de convidados"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6e4c12]/8 text-[#6e4c12] transition hover:bg-[#6e4c12]/14 hover:text-[#6e4c12] active:scale-95"
+            >
+              <SidebarSimple size={19} weight="duotone" />
+            </button>
+          ) : (
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6e4c12]/8 text-[#6e4c12]">
+              <UsersThree size={19} weight="duotone" />
+            </span>
+          )}
         </div>
 
         <div className="relative mt-4">
@@ -172,7 +187,7 @@ export function SeatingGuestPanel({
         )}
       </div>
 
-      <div className="max-h-[640px] flex-1 space-y-2 overflow-y-auto p-3">
+      <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
         {guests.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2c2925]/5 text-[#2c2925]/30">

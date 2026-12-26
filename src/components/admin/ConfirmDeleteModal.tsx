@@ -40,7 +40,7 @@ export function ConfirmDeleteModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-50 bg-black/20 backdrop-blur-[3px]"
+            className="fixed inset-0 z-[80] bg-black/20 backdrop-blur-[3px]"
           />
 
           <motion.div
@@ -59,7 +59,7 @@ export function ConfirmDeleteModal({
               scale: 0.96,
               y: 12,
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[90] flex items-center justify-center p-4"
           >
             <div className="w-full max-w-sm rounded-2xl border border-black/6 bg-[#FCFBF8] p-6 shadow-2xl">
               <div className="flex items-start justify-between">

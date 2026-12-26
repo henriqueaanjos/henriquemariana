@@ -22,11 +22,10 @@ import {
 import { AdminPageHeader } from "@/src/components/admin/AdminPageHeader";
 import { AdminShell } from "@/src/components/admin/AdminShell";
 import { ConfirmDeleteModal } from "@/src/components/admin/ConfirmDeleteModal";
-import { SeatingCanvas } from "@/src/components/admin/SeatingCanvas";
 import { SeatingCapacityModal } from "@/src/components/admin/SeatingCapacityModal";
-import { SeatingGuestPanel } from "@/src/components/admin/SeatingGuestPanel";
 import { SeatingTableFormModal } from "@/src/components/admin/SeatingTableFormModal";
 import { SeatingTableView } from "@/src/components/admin/SeatingTableView";
+import { SeatingWorkspace } from "@/src/components/admin/SeatingWorkspace";
 import {
   exportSeatingMapPdf,
   exportSeatingTablePdf,
@@ -128,8 +127,8 @@ function SeatingStat({
 
 function SeatingSkeleton() {
   return (
-    <div className="animate-pulse space-y-5">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="flex min-h-0 flex-1 animate-pulse flex-col gap-5">
+      <div className="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           <div
             key={index}
@@ -138,14 +137,14 @@ function SeatingSkeleton() {
         ))}
       </div>
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex shrink-0 items-center justify-between gap-3">
         <div className="h-10 w-52 rounded-full bg-[#2c2925]/5" />
         <div className="h-10 w-64 rounded-full bg-[#2c2925]/5" />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[360px_minmax(0,1fr)]">
-        <div className="h-[560px] rounded-[28px] bg-[#2c2925]/5" />
-        <div className="h-[560px] rounded-[28px] bg-[#2c2925]/5" />
+      <div className="grid min-h-0 flex-1 gap-5 xl:grid-cols-[340px_minmax(0,1fr)]">
+        <div className="h-[440px] rounded-[28px] bg-[#2c2925]/5 xl:h-full" />
+        <div className="h-[560px] rounded-[28px] bg-[#2c2925]/5 xl:h-full" />
       </div>
     </div>
   );
@@ -574,12 +573,19 @@ export default function SeatingAdminPage() {
   const isError = seatingQuery.isError;
 
   return (
-    <AdminShell>
-      <div className="space-y-7 pb-10">
+    <AdminShell fullHeight={view === "map"}>
+      <div
+        className={
+          view === "map"
+            ? "flex min-h-0 flex-col gap-4 xl:flex-1 xl:overflow-hidden"
+            : "space-y-7 pb-10"
+        }
+      >
         <AdminPageHeader
           eyebrow="Mapa de Mesas"
           title="Mapa de Mesas"
           description="Monte o mapa dos convidados, defina a capacidade das mesas, arraste para posicionar e exporte o resultado em PDF."
+          compact={view === "map"}
           action={{
             label: "Nova mesa",
             onClick: openCreateTableModal,
@@ -589,7 +595,7 @@ export default function SeatingAdminPage() {
         {isLoading ? (
           <SeatingSkeleton />
         ) : isError ? (
-          <div className="flex min-h-[420px] flex-col items-center justify-center rounded-[28px] border border-[#2c2925]/7 bg-white/60 px-6 text-center">
+          <div className="flex min-h-[420px] flex-1 flex-col items-center justify-center rounded-[28px] border border-[#2c2925]/7 bg-white/60 px-6 text-center">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#8D4B42]/8 text-[#8D4B42]">
               <WarningCircle
                 size={26}
@@ -615,7 +621,7 @@ export default function SeatingAdminPage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <SeatingStat
                 label="Mesas"
                 value={tables.length}
@@ -655,7 +661,7 @@ export default function SeatingAdminPage() {
             </div>
 
             {actionError && (
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#8D4B42]/15 bg-[#8D4B42]/6 px-4 py-3 text-[11px] text-[#8D4B42]">
+              <div className="flex shrink-0 items-center justify-between gap-3 rounded-2xl border border-[#8D4B42]/15 bg-[#8D4B42]/6 px-4 py-3 text-[11px] text-[#8D4B42]">
                 <span className="flex items-center gap-2">
                   <WarningCircle
                     size={15}
@@ -675,7 +681,7 @@ export default function SeatingAdminPage() {
               </div>
             )}
 
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex shrink-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="inline-flex w-fit rounded-full border border-[#2c2925]/8 bg-white/65 p-1">
                 <button
                   type="button"
@@ -732,27 +738,19 @@ export default function SeatingAdminPage() {
             </div>
 
             {view === "map" ? (
-              <div className="grid gap-5 xl:grid-cols-[360px_minmax(0,1fr)]">
-                <SeatingGuestPanel
-                  guests={guests}
-                  selectedGuestId={selectedGuestId}
-                  onSelectGuest={handleSelectGuest}
-                  onUnassignGuest={handleUnassignGuest}
-                />
-
-                <SeatingCanvas
-                  tables={tables}
-                  guests={guests}
-                  maxGuests={maxGuests}
-                  selectedGuestId={selectedGuestId}
-                  onAssignGuest={handleAssignGuest}
-                  onUnassignGuest={handleUnassignGuest}
-                  onMoveTable={handleMoveTable}
-                  onEditTable={openEditTableModal}
-                  onDeleteTable={setDeleteTarget}
-                  onCreateTable={openCreateTableModal}
-                />
-              </div>
+              <SeatingWorkspace
+                tables={tables}
+                guests={guests}
+                maxGuests={maxGuests}
+                selectedGuestId={selectedGuestId}
+                onSelectGuest={handleSelectGuest}
+                onAssignGuest={handleAssignGuest}
+                onUnassignGuest={handleUnassignGuest}
+                onMoveTable={handleMoveTable}
+                onEditTable={openEditTableModal}
+                onDeleteTable={setDeleteTarget}
+                onCreateTable={openCreateTableModal}
+              />
             ) : (
               <SeatingTableView
                 tables={tables}
